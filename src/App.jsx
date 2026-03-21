@@ -9,11 +9,19 @@ export default function App() {
     setSortedRecipes(prev => [...prev].reverse())
   }
 
+  const handleSearch = (e) => {
+    const searchTerm = e.target.value.toLowerCase()
+    setSortedRecipes(recipes.filter(recipe => recipe.name.toLowerCase().includes(searchTerm)))
+  }
+
   return (
     <div className={styles.app}>
       <header className={styles.header}>
         <h1 className={styles.title}>Recipe Book</h1>
-        <button onClick={handleReverse}>Reverse Order</button>
+        <div className={styles.control}>
+          <button onClick={handleReverse}>Reverse Order</button>
+          <input type="text" name="search" id="" placeholder="Search recipes..." onChange={handleSearch} />
+        </div>
       </header>
       <main className={styles.main}>
         <RecipeList recipes={sortedRecipes} />
