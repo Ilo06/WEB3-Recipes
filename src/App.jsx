@@ -3,6 +3,9 @@ import styles from './App.module.css'
 import RecipeList from './components/RecipeList/RecipeList.jsx'
 import SearchBar from './components/SearchBar/SearchBar.jsx'
 import { useState } from 'react'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import RecipeDetails from './components/RecipeDetails/RecipeDetails.jsx'
+import RecipeDetailsList from './components/ReciepeDetailsList/ReciepeDetailsList.jsx'
 
 export default function App() {
   const [sortedRecipes, setSortedRecipes] = useState(recipes)
@@ -20,21 +23,35 @@ export default function App() {
     )
   }
 
-  return (
-    <div className={styles.app}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>Recipe Book</h1>
+  const router = createBrowserRouter([
+    {
+      path: '/',
+      element: (
+        <div className={styles.app}>
+          <header className={styles.header}>
+            <h1 className={styles.title}>Recipe Book</h1>
 
-        <div className={styles.control}>
-          <button onClick={handleReverse}>Reverse Order</button>
-          <SearchBar onSearch={handleSearch} />
+            <div className={styles.control}>
+              <button onClick={handleReverse}>Reverse Order</button>
+              <SearchBar onSearch={handleSearch} />
+            </div>
+
+          </header>
+
+          <main className={styles.main}>
+            <RecipeList recipes={sortedRecipes} />
+          </main>
         </div>
+      )
 
-      </header>
+    }, 
+    {
+      path: '/recipe/:recipeId',
+      element: <RecipeDetailsList/>
+    }
+  ])
 
-      <main className={styles.main}>
-        <RecipeList recipes={sortedRecipes} />
-      </main>
-    </div>
+  return (
+    <RouterProvider router={router}></RouterProvider>
   )
 }

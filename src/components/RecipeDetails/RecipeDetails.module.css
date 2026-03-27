@@ -1,0 +1,17 @@
+section{
+    color: black;
+    background-color: grey;
+    border-radius: 20px;
+    padding: 20px;
+
+}
+
+h2, h4, h4{
+    margin-block: 0px;
+}
+
+.ingredients{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
