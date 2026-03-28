@@ -4,24 +4,70 @@ import RecipeList from './components/RecipeList/RecipeList.jsx'
 import SearchBar from './components/SearchBar/SearchBar.jsx'
 import { useState } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import RecipeDetails from './components/RecipeDetails/RecipeDetails.jsx'
 import RecipeDetailsList from './components/ReciepeDetailsList/ReciepeDetailsList.jsx'
 
 export default function App() {
-  const [sortedRecipes, setSortedRecipes] = useState(recipes)
+
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedIngredients, setSelectedIngredients] = useState([])
+  const [reversed, setReversed] = useState(false)
+  const [favorites, setFavorites] = useState(() => {
+    const saved = localStorage.getItem('recipe-favorites')
+    return saved ? JSON.parse(saved) : []
+  })
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
 
   const handleReverse = () => {
-    setSortedRecipes(prev => [...prev].reverse())
+    setReversed(prev => !prev)
   }
 
-  const handleSearch = (searchTerm) => {
-    const term = searchTerm.toLowerCase()
-    setSortedRecipes(
-      recipes.filter(recipe =>
-        recipe.name.toLowerCase().includes(term)
-      )
+  const handleSearch = (term) => {
+    setSearchTerm(term.toLowerCase())
+  }
+
+  const handleIngredientChange = (ingredient) => {
+    setSelectedIngredients(prev =>
+      prev.includes(ingredient)
+        ? prev.filter(i => i !== ingredient)
+        : [...prev, ingredient]
     )
   }
+
+  const toggleFavorite = (recipeId) => {
+    setFavorites(prev => {
+      const next = prev.includes(recipeId)
+        ? prev.filter(id => id !== recipeId)
+        : [...prev, recipeId]
+      localStorage.setItem('recipe-favorites', JSON.stringify(next))
+      return next
+    })
+  }
+
+  const toggleShowFavorites = () => {
+    setShowFavoritesOnly(prev => !prev)
+  }
+
+  let displayedRecipes = recipes.filter(r =>
+    r.name.toLowerCase().includes(searchTerm)
+  )
+
+  if (selectedIngredients.length > 0) {
+    displayedRecipes = displayedRecipes.filter(r =>
+      r.ingredients.some(i => selectedIngredients.includes(i))
+    )
+  }
+
+  if (showFavoritesOnly) {
+    displayedRecipes = displayedRecipes.filter(r => favorites.includes(r.id))
+  }
+
+  if (reversed) {
+    displayedRecipes = [...displayedRecipes].reverse()
+  }
+
+  const allIngredients = Array.from(
+    new Set(recipes.flatMap(r => r.ingredients))
+  )
 
   const router = createBrowserRouter([
     {
@@ -33,25 +79,44 @@ export default function App() {
 
             <div className={styles.control}>
               <button onClick={handleReverse}>Reverse Order</button>
+              <button
+                className={`${styles.favFilter} ${showFavoritesOnly ? styles.favFilterActive : ''}`}
+                onClick={toggleShowFavorites}
+              >
+                {showFavoritesOnly ? '❤️ Favorites' : '🤍 Favorites'}
+              </button>
               <SearchBar onSearch={handleSearch} />
             </div>
 
+            <div>
+              {allIngredients.map(i => (
+                <label key={i}>
+                  <input
+                    type="checkbox"
+                    checked={selectedIngredients.includes(i)}
+                    onChange={() => handleIngredientChange(i)}
+                  />
+                  {i}
+                </label>
+              ))}
+            </div>
           </header>
 
           <main className={styles.main}>
-            <RecipeList recipes={sortedRecipes} />
+            <RecipeList
+              recipes={displayedRecipes}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+            />
           </main>
         </div>
       )
-
-    }, 
+    },
     {
       path: '/recipe/:recipeId',
-      element: <RecipeDetailsList/>
+      element: <RecipeDetailsList />
     }
   ])
 
-  return (
-    <RouterProvider router={router}></RouterProvider>
-  )
+  return <RouterProvider router={router} />
 }
