@@ -75,22 +75,32 @@ export default function App() {
       element: (
         <div className={styles.app}>
           <header className={styles.header}>
-            <h1 className={styles.title}>Recipe Book</h1>
+            <div className={styles.headerTop}>
+              <h1 className={styles.title}>🍳 Recipe Book</h1>
 
-            <div className={styles.control}>
-              <button onClick={handleReverse}>Reverse Order</button>
-              <button
-                className={`${styles.favFilter} ${showFavoritesOnly ? styles.favFilterActive : ''}`}
-                onClick={toggleShowFavorites}
-              >
-                {showFavoritesOnly ? '❤️ Favorites' : '🤍 Favorites'}
-              </button>
-              <SearchBar onSearch={handleSearch} />
+              <div className={styles.control}>
+                <button
+                  className={`${styles.btn} ${reversed ? styles.btnActive : ''}`}
+                  onClick={handleReverse}
+                >
+                  ↕ Reverse
+                </button>
+                <button
+                  className={`${styles.favFilter} ${showFavoritesOnly ? styles.favFilterActive : ''}`}
+                  onClick={toggleShowFavorites}
+                >
+                  {showFavoritesOnly ? '❤️ Favorites' : '🤍 Favorites'}
+                </button>
+                <SearchBar onSearch={handleSearch} />
+              </div>
             </div>
 
-            <div>
+            <div className={styles.ingredientFilters}>
               {allIngredients.map(i => (
-                <label key={i}>
+                <label
+                  key={i}
+                  className={`${styles.chip} ${selectedIngredients.includes(i) ? styles.chipActive : ''}`}
+                >
                   <input
                     type="checkbox"
                     checked={selectedIngredients.includes(i)}
@@ -103,6 +113,9 @@ export default function App() {
           </header>
 
           <main className={styles.main}>
+            <p className={styles.recipeCount}>
+              Showing <span>{displayedRecipes.length}</span> of {recipes.length} recipes
+            </p>
             <RecipeList
               recipes={displayedRecipes}
               favorites={favorites}

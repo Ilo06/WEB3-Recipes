@@ -2,15 +2,22 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #fff;
-  border-radius: 12px;
+  background: #1a1a1a;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #e8e3da;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 140, 66, 0.2);
 }
 
 .imageWrapper {
   position: relative;
+  overflow: hidden;
 }
 
 .image {
@@ -18,34 +25,40 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.05);
 }
 
 .favBtn {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+  top: 0.6rem;
+  right: 0.6rem;
   width: 2.2rem;
   height: 2.2rem;
   border: none;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.85);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
 }
 
 .favBtn:hover {
   transform: scale(1.15);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  background: rgba(0, 0, 0, 0.7);
 }
 
 .favBtnActive {
-  background: rgb(255 235 238 / 0.92);
+  background: rgba(255, 80, 80, 0.25);
   animation: heartPop 0.3s ease;
 }
 
@@ -56,35 +69,45 @@
 }
 
 .body {
-  padding: 1rem 1rem 1.1rem;
+  padding: 1rem 1.1rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
   flex: 1;
 }
 
 .name {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.3;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f0ede8;
 }
 
 .badge {
   align-self: flex-start;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #5c5348;
-  background: #f0ebe3;
-  padding: 0.25rem 0.5rem;
+  letter-spacing: 0.06em;
+  color: #ffb347;
+  background: rgba(255, 140, 66, 0.1);
+  padding: 0.22rem 0.55rem;
   border-radius: 6px;
+  border: 1px solid rgba(255, 140, 66, 0.15);
 }
 
 .duration {
   margin: 0;
   margin-top: auto;
-  font-size: 0.9rem;
-  color: #6b645a;
+  font-size: 0.82rem;
+  color: #777;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.duration::before {
+  content: '⏱';
+  font-size: 0.85rem;
 }

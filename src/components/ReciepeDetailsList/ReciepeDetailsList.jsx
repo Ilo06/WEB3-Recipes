@@ -1,21 +1,21 @@
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import RecipeDetails from "../RecipeDetails/RecipeDetails";
 import recipes from '../../data/recipes.json'
 
 export default function RecipeDetailsList() {
-    const { recipeId} = useParams()
-    // alert(recipeId)
+    const { recipeId } = useParams()
+
+    const recipe = recipes.find(r => r.id === recipeId) || recipes[recipeId - 1]
 
     return (
         <RecipeDetails
-            id={recipeId}
-            name={recipes[recipeId - 1].name}
-            category={recipes[recipeId - 1].category}
-            duration={recipes[recipeId - 1].duration}
-            ingredients={recipes[recipeId-1].ingredients}
-            steps={recipes[recipeId-1].steps}
-            // name={recipes[recipeId]}
-
-        ></RecipeDetails>
+            id={recipe.id}
+            name={recipe.name}
+            category={recipe.category}
+            duration={recipe.duration}
+            ingredients={recipe.ingredients}
+            steps={recipe.steps}
+            image={recipe.image}
+        />
     )
 }

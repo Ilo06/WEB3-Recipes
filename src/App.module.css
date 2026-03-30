@@ -1,58 +1,144 @@
 .app {
   min-height: 100vh;
-  background: #f6f4f1;
-  color: #1a1a1a;
+  background: #0f0f0f;
+  color: #e8e6e3;
 }
 
+/* ─── Header ─── */
 .header {
-  padding: 1.5rem 1.25rem 1rem;
-  border-bottom: 1px solid #e2ddd4;
-  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .title {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.main {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 2.5rem;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ff8c42, #ffb347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .control {
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ccc;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.btnActive {
+  background: rgba(255, 140, 66, 0.15);
+  border-color: rgba(255, 140, 66, 0.35);
+  color: #ffb347;
+}
+
+.btnActive:hover {
+  background: rgba(255, 140, 66, 0.22);
+  border-color: rgba(255, 140, 66, 0.5);
 }
 
 .favFilter {
-  border: 1px solid #e2ddd4;
-  background: #fff;
-  padding: 0.4rem 0.85rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.favFilter:hover {
-  background: #fef2f2;
-  border-color: #e8a0a0;
+  composes: btn;
 }
 
 .favFilterActive {
-  background: #fef2f2;
-  border-color: #e57373;
-  color: #c62828;
+  composes: btnActive;
+}
+
+/* ─── Ingredient Filters ─── */
+.ingredientFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ccc;
+}
+
+.chip input[type="checkbox"] {
+  display: none;
+}
+
+.chipActive {
+  background: rgba(255, 140, 66, 0.14);
+  border-color: rgba(255, 140, 66, 0.3);
+  color: #ffb347;
+}
+
+/* ─── Main ─── */
+.main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* ─── Recipe count ─── */
+.recipeCount {
+  font-size: 0.82rem;
+  color: #666;
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+}
+
+.recipeCount span {
+  color: #ffb347;
   font-weight: 600;
 }
